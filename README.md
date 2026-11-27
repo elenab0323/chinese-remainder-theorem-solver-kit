@@ -22,3 +22,10 @@ The Chinese Remainder Theorem is a classic algorithm, but implementing it correc
 ## Awkward edge
 
 When moduli are not pairwise coprime, the system may still be solvable. `solveCRT` rejects such systems with a `CRTError`, while `solvePairwise` combines them into a single congruence modulo the least common multiple, throwing only if the system is inconsistent. Choose the function that matches your problem.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
